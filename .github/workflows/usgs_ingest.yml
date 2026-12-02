@@ -1,0 +1,15 @@
+name: usgs-earthquake-ingest
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract
+        run: curl -sf https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson -o quakes.json
+      - name: Validate - not empty
+        run: test "$(jq '.features | length' quakes.json)" -gt 0
+      - name: Validate - magnitudes present
+        run: test "$(jq '[.features[] | select(.properties.mag == null)] | length' quakes.json)" -eq 0
