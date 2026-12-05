@@ -1,0 +1,7 @@
+# Exported PipelinePulse data lists each person's (often private) repo names and URLs.
+# Keep it out of this public repo: everyone generates their own with pipelinepulse.py.
+data/
+*.csv
+sql/pipelinepulse.sql
+.DS_Store
+__pycache__/
